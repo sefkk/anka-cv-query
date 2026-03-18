@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV – Organizasyon Fit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>CV – Organizasyon Fit</h1>
+    <p class="subtitle">CV'leri yükleyin; özetleyin veya Başkan, Başkan Vekili ve 5 komite için en uygun eşleşmeleri alın.</p>
+    <nav class="navbar">
+      <a href="#" id="navFit" class="nav-link nav-link-active">Fit</a>
+      <a href="#" id="navOzetleme" class="nav-link">Özetleme</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="section cv-section">
+      <h2>CV'ler</h2>
+      <div class="cv-input-mode">
+        <label>
+          <input type="radio" name="cvMode" value="form" checked /> Form ile tek tek ekle
+        </label>
+        <label>
+          <input type="radio" name="cvMode" value="paste" /> Metin yapıştır (CV'ler arasında <code>---</code> kullanın)
+        </label>
+      </div>
+
+      <div id="cvFormMode" class="cv-form-mode">
+        <div class="cv-form-actions">
+          <button type="button" id="addCvBtn" class="btn btn-secondary">+ CV Ekle</button>
+          <input type="file" id="cvFileInput" multiple accept=".txt,.pdf" class="cv-file-input" />
+          <button type="button" id="browseCvBtn" class="btn btn-secondary">Gözat – Dosyalardan toplu ekle (.txt, .pdf)</button>
+        </div>
+        <div id="cvList" class="cv-list"></div>
+      </div>
+
+      <div id="cvPasteMode" class="cv-paste-mode hidden">
+        <label for="cvPasteArea">Her CV'yi "---" ile ayırarak yapıştırın. İlk satır ad soyad kabul edilir.</label>
+        <textarea id="cvPasteArea" rows="12" placeholder="Örn:&#10;Ahmet Yılmaz&#10;İş deneyimi: ...&#10;Eğitim: ...&#10;---&#10;Mehmet Kaya&#10;..."></textarea>
+      </div>
+    </section>
+
+    <section id="sectionFit" class="section-panel">
+      <section class="section committee-counts-section">
+        <h2>Komite üye sayıları</h2>
+        <p class="committee-counts-desc">Her komiteye (başkan hariç) kaç üye atanacağını belirleyin.</p>
+        <div id="committeeCounts" class="committee-counts"></div>
+      </section>
+      <div class="actions">
+        <button type="button" id="analyzeBtn" class="btn btn-primary">Analiz Et</button>
+        <a id="downloadFitsBtn" class="btn btn-outline hidden" download="fits.json" href="#">fits.json indir</a>
+      </div>
+      <div id="loadingFit" class="loading hidden">Analiz yapılıyor…</div>
+      <div id="errorFit" class="error hidden"></div>
+      <section id="resultsSection" class="section results-section hidden">
+        <h2>Sonuçlar</h2>
+        <div id="results" class="results"></div>
+      </section>
+    </section>
+
+    <section id="sectionOzetleme" class="section-panel hidden">
+      <p class="section-desc">Tüm CV'leri yapılandırılmış özet olarak çıkarır. Sonuç <code>summary.json</code> olarak kaydedilir.</p>
+      <div class="actions">
+        <button type="button" id="summarizeBtn" class="btn btn-primary">Özetle</button>
+        <a id="downloadSummaryBtn" class="btn btn-outline hidden" download="summary.json" href="#">summary.json indir</a>
+      </div>
+      <div id="loadingSummary" class="loading hidden">Özetleniyor…</div>
+      <div id="errorSummary" class="error hidden"></div>
+      <section id="summaryResultsSection" class="section results-section hidden">
+        <h2>Özetler</h2>
+        <div id="summaryResults" class="summary-results"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
